@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Review History Log</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#763aee",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .mono-font {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-6 py-4 bg-background-light dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-3xl">terminal</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight">CodeInsight AI</h2>
+</div>
+<nav class="flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-primary border-b-2 border-primary text-sm font-bold pb-1" href="#">History</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Projects</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Settings</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Help</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4">
+<label class="flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+<div class="text-slate-400 flex items-center justify-center pl-3">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input w-full border-none bg-transparent focus:ring-0 text-sm placeholder:text-slate-400" placeholder="Search history..." type="text"/>
+</div>
+</label>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center overflow-hidden">
+<img alt="User avatar" data-alt="Avatar of the current user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiDUWWSu-yz2ahAHKxhwSUj8nyz0pmB7487wBwwQxrn2xXwRk4EmE9hN9nUqe9mVpGNHBBQeVDXeVhz2tKF_eBP4xz-T3UApkFmpabZf0q6D2FhWiNh314QlW-2v-ghGk-KgZx0rZwpR4dEOJ9FOZQje1YA5S5RznXdnlQG6-ya72hIAtAQGT9HGzDY4imw47c2-60tRB7-kxq8CrfVQMzawKBgtBL7CNkDv4A0IbpxELlkFvIpiYtGZFcEANy13WB2hB9hTDL-SA"/>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-5xl mx-auto w-full px-6 py-10">
+<!-- Header Section -->
+<div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-4xl">history</span>
+<h1 class="text-slate-900 dark:text-slate-100 text-4xl font-bold tracking-tight">Review History</h1>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-base">Keep track of your previous code analysis sessions. Showing the last 20 reviews.</p>
+</div>
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold hover:bg-red-500/10 hover:text-red-500 transition-all border border-transparent hover:border-red-500/20">
+<span class="material-symbols-outlined text-lg mr-2">delete_sweep</span>
+                        Clear History
+                    </button>
+</div>
+<!-- Filters/Tabs -->
+<div class="flex border-b border-slate-200 dark:border-slate-800 mb-6 gap-6">
+<button class="border-b-2 border-primary text-primary pb-3 text-sm font-bold">All Reviews</button>
+<button class="border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 text-sm font-medium hover:text-slate-700 dark:hover:text-slate-200">Production Bugs</button>
+<button class="border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 text-sm font-medium hover:text-slate-700 dark:hover:text-slate-200">Security Audits</button>
+<button class="border-b-2 border-transparent text-slate-500 dark:text-slate-400 pb-3 text-sm font-medium hover:text-slate-700 dark:hover:text-slate-200">Refactoring</button>
+</div>
+<!-- History List -->
+<div class="flex flex-col gap-4">
+<!-- History Card 1 -->
+<div class="flex items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-5 hover:border-primary/50 transition-all group">
+<div class="flex flex-1 flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Python</span>
+<span class="text-slate-400 text-xs font-medium">2 hours ago</span>
+<span class="text-slate-300 dark:text-slate-600">â¢</span>
+<span class="text-slate-500 dark:text-slate-400 text-xs mono-font">main_v2_final.py</span>
+</div>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/80 rounded-lg p-3 border border-slate-100 dark:border-slate-700/50">
+<p class="text-slate-600 dark:text-slate-300 text-xs mono-font truncate">
+                                    def process_user_data(data):<br/>
+                                    Â Â Â Â results = [item for item in data if item.is_valid()]<br/>
+                                    Â Â Â Â return db.save_batch(results)
+                                </p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-red-500/10 text-red-500 border border-red-500/20">
+<span class="material-symbols-outlined text-sm font-bold">report</span>
+<span class="text-xs font-bold">2 Critical</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-orange-500/10 text-orange-500 border border-orange-500/20">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="text-xs font-bold">5 High</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">
+<span class="material-symbols-outlined text-sm">info</span>
+<span class="text-xs font-bold">12 Med</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-xs font-bold">8 Low</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 px-4">
+<button class="flex items-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-white text-sm font-bold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+                                Load
+                            </button>
+</div>
+</div>
+<!-- History Card 2 -->
+<div class="flex items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-5 hover:border-primary/50 transition-all group">
+<div class="flex flex-1 flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">JavaScript</span>
+<span class="text-slate-400 text-xs font-medium">Yesterday at 4:20 PM</span>
+<span class="text-slate-300 dark:text-slate-600">â¢</span>
+<span class="text-slate-500 dark:text-slate-400 text-xs mono-font">auth-middleware.ts</span>
+</div>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/80 rounded-lg p-3 border border-slate-100 dark:border-slate-700/50">
+<p class="text-slate-600 dark:text-slate-300 text-xs mono-font truncate">
+                                    export const validateToken = (req, res, next) =&gt; {<br/>
+                                    Â Â Â Â const authHeader = req.headers['authorization'];<br/>
+                                    Â Â Â Â if (!authHeader) return res.status(401).send();
+                                </p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-red-500/10 text-red-500 border border-red-500/20">
+<span class="material-symbols-outlined text-sm font-bold">report</span>
+<span class="text-xs font-bold">0 Critical</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-orange-500/10 text-orange-500 border border-orange-500/20">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="text-xs font-bold">1 High</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">
+<span class="material-symbols-outlined text-sm">info</span>
+<span class="text-xs font-bold">3 Med</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-xs font-bold">15 Low</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 px-4">
+<button class="flex items-center gap-2 rounded-lg bg-slate-200 dark:bg-slate-800 px-6 py-2.5 text-slate-700 dark:text-slate-200 text-sm font-bold hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+                                Load
+                            </button>
+</div>
+</div>
+<!-- History Card 3 -->
+<div class="flex items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-5 hover:border-primary/50 transition-all group opacity-80 hover:opacity-100">
+<div class="flex flex-1 flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">C++</span>
+<span class="text-slate-400 text-xs font-medium">3 days ago</span>
+<span class="text-slate-300 dark:text-slate-600">â¢</span>
+<span class="text-slate-500 dark:text-slate-400 text-xs mono-font">engine_core.cpp</span>
+</div>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/80 rounded-lg p-3 border border-slate-100 dark:border-slate-700/50">
+<p class="text-slate-600 dark:text-slate-300 text-xs mono-font truncate">
+                                    void RenderLoop() {<br/>
+                                    Â Â Â Â while(active) {<br/>
+                                    Â Â Â Â Â Â Â Â auto frame = swapchain.acquireNext();
+                                </p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-red-500/10 text-red-500 border border-red-500/20">
+<span class="material-symbols-outlined text-sm font-bold">report</span>
+<span class="text-xs font-bold">4 Critical</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-orange-500/10 text-orange-500 border border-orange-500/20">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="text-xs font-bold">2 High</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">
+<span class="material-symbols-outlined text-sm">info</span>
+<span class="text-xs font-bold">0 Med</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="text-xs font-bold">1 Low</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 px-4">
+<button class="flex items-center gap-2 rounded-lg bg-slate-200 dark:bg-slate-800 px-6 py-2.5 text-slate-700 dark:text-slate-200 text-sm font-bold hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+                                Load
+                            </button>
+</div>
+</div>
+</div>
+<!-- Empty State Example (Hidden by default, shown for reference as requested) -->
+<div class="hidden flex flex-col items-center justify-center py-24 text-center">
+<div class="h-32 w-32 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-6xl text-slate-300 dark:text-slate-600">inbox</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2">No reviews yet</h3>
+<p class="text-slate-500 dark:text-slate-400 max-w-xs mb-8">You haven't analyzed any code snippets. Paste some code or link a repository to get started.</p>
+<button class="flex items-center gap-2 rounded-lg bg-primary px-8 py-3 text-white font-bold hover:bg-primary/90 transition-all shadow-xl shadow-primary/30">
+<span class="material-symbols-outlined">add</span>
+                        New Analysis
+                    </button>
+</div>
+<!-- Footer Pagination -->
+<div class="mt-12 flex items-center justify-between">
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Showing 3 of 20 reviews</p>
+<div class="flex items-center gap-2">
+<button class="h-10 w-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">2</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">3</button>
+<button class="h-10 w-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
